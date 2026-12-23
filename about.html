@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="OutcastShell helps you find a little time outside with weather forecasts, daylight times, and an activity planner."
+    />
+    <title>About | OutcastShell</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="common.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M7 27a13 13 0 0 1 26 0M4 27h32M10 32h20M15 37h10M20 2v5M5 10l4 4M35 10l-4 4"
+            /></svg
+          ><span
+            >OutcastShell<span class="brand-sub"
+              >A little more outside.</span
+            ></span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html">Weather</a><a href="planner.html">Planner</a
+          ><a href="about.html" aria-current="page">About</a
+          ><a href="help.html">Help</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <header class="page-heading">
+        <p class="eyebrow">WHY OUTCASTSHELL?</p>
+        <h1>Less guessing.<br /><em>More getting out.</em></h1>
+        <p class="intro narrow">
+          There’s usually room for a walk, a bike ride, or a few photos after
+          class. Figuring out the weather shouldn’t take longer than the break
+          itself.
+        </p>
+      </header>
+      <section class="about-layout">
+        <article class="prose">
+          <h2>A small tool for everyday plans.</h2>
+          <p>
+            OutcastShell brings weather forecasts and daylight times into one
+            place. It is built for students and anyone fitting time outdoors
+            around a busy day. Search a city, compare the hours, and save an
+            activity for later.
+          </p>
+          <p>
+            The idea is simple: a forecast is more useful when it helps answer a
+            real question. Will I finish my walk before sunset? Which hour has a
+            lower chance of rain? Is there time for a ride after class?
+          </p>
+          <h2>Three sources, one useful picture.</h2>
+          <p>
+            <a href="https://nominatim.org/">Nominatim</a> turns your search
+            into a location.
+            <a href="https://open-meteo.com/">Open-Meteo</a> supplies current
+            conditions and hourly and daily forecasts.
+            <a href="https://sunrise-sunset.org/">Sunrise-Sunset.org</a>
+            supplies daylight times. The planner combines them to suggest times
+            matching your preferences.
+          </p>
+          <h2>What to keep in mind.</h2>
+          <p>
+            Forecasts are estimates and can change. Suggested windows use simple
+            rules: temperature from 40–90°F, wind below 20 mph, your rain
+            threshold, and optionally daylight for the entire activity. They do
+            not account for terrain, traffic, fitness, air quality, or official
+            weather alerts.
+          </p>
+          <p>
+            Saved plans belong to this browser through a cookie. Clearing
+            cookies or switching devices means those plans will no longer
+            appear. Avoid storing personal or sensitive information in notes.
+          </p>
+        </article>
+        <aside class="about-note">
+          <span class="field-label">HOW IT WORKS</span>
+          <h2>A place, a time,<br />and a plan.</h2>
+          <ol>
+            <li>Find your place.</li>
+            <li>Hourly forecast</li>
+            <li>Make it happen.</li>
+          </ol>
+          <a class="button" href="planner.html"
+            >Make a plan
+            <svg
+              class="arrow-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M3 13 13 3M3 3h10v10" /></svg
+          ></a>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <div>
+        <a class="footer-brand" href="index.html">OutcastShell</a
+        ><span>Made for a little time outside.</span>
+      </div>
+      <p>
+        Data: <a href="https://open-meteo.com/">Open-Meteo</a> ·
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors</a
+        >
+        · <a href="https://sunrise-sunset.org/">Sunrise-Sunset.org</a>
+      </p>
+      <a href="help.html"
+        >Need a hand?
+        <svg
+          class="arrow-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 13 13 3M3 3h10v10" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

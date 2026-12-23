@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="OutcastShell helps you find a little time outside with weather forecasts, daylight times, and an activity planner."
+    />
+    <title>Help | OutcastShell</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="common.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M7 27a13 13 0 0 1 26 0M4 27h32M10 32h20M15 37h10M20 2v5M5 10l4 4M35 10l-4 4"
+            /></svg
+          ><span
+            >OutcastShell<span class="brand-sub"
+              >A little more outside.</span
+            ></span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html">Weather</a><a href="planner.html">Planner</a
+          ><a href="about.html">About</a
+          ><a href="help.html" aria-current="page">Help</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <header class="page-heading">
+        <p class="eyebrow">A LITTLE HELP GETTING STARTED</p>
+        <h1>How to use <em>OutcastShell.</em></h1>
+        <p class="intro">Here’s how to get the most out of OutcastShell.</p>
+      </header>
+      <section class="help-grid">
+        <article class="panel">
+          <span class="note-number">01 / FIND</span>
+          <h2>Search for a place.</h2>
+          <p>
+            Type a city or address, press “Find a place,” then choose the
+            correct result. Include a state or country if several places share
+            the same name. Searching happens when you submit, not while you
+            type.
+          </p>
+        </article>
+        <article class="panel">
+          <span class="note-number">02 / COMPARE</span>
+          <h2>Read the forecast.</h2>
+          <p>
+            The weather page shows current conditions, seven days of forecasts,
+            and the next 24 hours. Temperatures are Fahrenheit, wind is miles
+            per hour, and rain chance is a percentage. Expand the hourly table
+            for the numbers behind the chart.
+          </p>
+        </article>
+        <article class="panel">
+          <span class="note-number">03 / PLAN</span>
+          <h2>Choose your window.</h2>
+          <p>
+            Open Planner, choose a date, activity, duration, and maximum rain
+            chance. Suggested times must meet the preferences for the full
+            duration. Click a suggestion to set the start time, or enter your
+            own. You can save a time even if it does not match the suggestions.
+          </p>
+        </article>
+        <article class="panel">
+          <span class="note-number">04 / KEEP</span>
+          <h2>Save it for later.</h2>
+          <p>
+            Add an optional note and select “Save this plan.” Plans are saved to
+            the database for this browser. Use “Remove” to delete one. Clearing
+            cookies will disconnect the browser from its plans.
+          </p>
+        </article>
+      </section>
+      <section class="prose faq">
+        <h2>If something doesn’t load.</h2>
+        <details>
+          <summary>No locations found?</summary>
+          <p>
+            Try a more specific search, such as “College Park, Maryland, USA.”
+            Wait a moment before retrying. Location searches are rate limited.
+          </p>
+        </details>
+        <details>
+          <summary>Weather or daylight unavailable?</summary>
+          <p>
+            The external provider may be busy. Reload the page or choose the
+            date again. A daylight outage does not prevent checking weather or
+            saving a plan. With the daylight filter on, suggestions wait for
+            daylight data.
+          </p>
+        </details>
+        <details>
+          <summary>Saved plans are not connected?</summary>
+          <p>
+            The site owner needs to finish the database setup. The README
+            includes the Supabase SQL and environment variables. Until then you
+            can still search locations and compare the forecast.
+          </p>
+        </details>
+        <details>
+          <summary>Why are some dates unavailable?</summary>
+          <p>
+            The planner only uses dates included in the seven-day forecast. Past
+            dates and times cannot be saved. After midnight at your selected
+            location, refresh the page for the new forecast.
+          </p>
+        </details>
+        <details>
+          <summary>Why do the coordinates differ slightly?</summary>
+          <p>
+            The weather service returns the coordinates of its forecast grid
+            cell, which can differ slightly from the place you selected. All
+            times shown follow the selected location’s timezone.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <div>
+        <a class="footer-brand" href="index.html">OutcastShell</a
+        ><span>Made for a little time outside.</span>
+      </div>
+      <p>
+        Data: <a href="https://open-meteo.com/">Open-Meteo</a> ·
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors</a
+        >
+        · <a href="https://sunrise-sunset.org/">Sunrise-Sunset.org</a>
+      </p>
+      <a href="help.html"
+        >Need a hand?
+        <svg
+          class="arrow-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 13 13 3M3 3h10v10" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

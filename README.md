@@ -1,4 +1,3 @@
-# 377-Final---OutcastShell[README.md](https://github.com/user-attachments/files/36743958/README.md)
 # OutcastShell
 
 **A little more outside.**

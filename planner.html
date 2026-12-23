@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="OutcastShell helps you find a little time outside with weather forecasts, daylight times, and an activity planner."
+    />
+    <title>Activity planner | OutcastShell</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script defer src="/vendor/chart.js"></script>
+    <link rel="stylesheet" href="/vendor/flatpickr.css" />
+    <script defer src="/vendor/flatpickr.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="common.js"></script>
+    <script defer src="planner.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M7 27a13 13 0 0 1 26 0M4 27h32M10 32h20M15 37h10M20 2v5M5 10l4 4M35 10l-4 4"
+            /></svg
+          ><span
+            >OutcastShell<span class="brand-sub"
+              >A little more outside.</span
+            ></span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html">Weather</a
+          ><a href="planner.html" aria-current="page">Planner</a
+          ><a href="about.html">About</a><a href="help.html">Help</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <header class="page-heading">
+        <p class="eyebrow">ACTIVITY PLANNER</p>
+        <h1>Plan some time <em>outside.</em></h1>
+        <p class="intro">
+          Choose an activity and date, check the conditions, and save your plan.
+        </p>
+      </header>
+      <section class="search-block" aria-label="Choose a location">
+        <form id="location-form" class="search-form">
+          <div class="search-input">
+            <label for="location-query">Where are you heading?</label
+            ><input
+              id="location-query"
+              name="q"
+              type="search"
+              placeholder="Try College Park, Maryland"
+              minlength="2"
+              maxlength="100"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <button class="button" id="search-button" type="submit">
+            Find a place
+            <span aria-hidden="true"
+              ><svg
+                class="arrow-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M3 13 13 3M3 3h10v10" /></svg
+            ></span>
+          </button>
+        </form>
+        <p id="search-status" class="status" role="status"></p>
+        <ul
+          id="location-results"
+          class="location-results"
+          aria-label="Matching locations"
+          hidden
+        ></ul>
+      </section>
+      <p id="planner-status" class="status" role="status">
+        Loading the forecast…
+      </p>
+      <div class="planner-grid">
+        <section class="panel plan-settings" aria-labelledby="settings-heading">
+          <p class="eyebrow">01 / SET THE SCENE</p>
+          <h2 id="settings-heading">What’s the plan?</h2>
+          <p class="muted" id="planner-location">College Park, Maryland</p>
+          <form id="plan-form">
+            <label for="activity">Activity</label
+            ><select id="activity">
+              <option>Walk</option>
+              <option>Run</option>
+              <option>Bike ride</option>
+              <option>Photography</option>
+              <option>Picnic</option>
+              <option>Other</option></select
+            ><label for="plan-date">Day</label
+            ><input id="plan-date" type="date" required />
+            <div class="two-fields">
+              <div>
+                <label for="start-time">Start time</label
+                ><input id="start-time" type="time" value="15:00" required />
+              </div>
+              <div>
+                <label for="duration">Duration</label
+                ><select id="duration">
+                  <option value="30">30 minutes</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="90">1½ hours</option>
+                  <option value="120">2 hours</option>
+                  <option value="180">3 hours</option>
+                  <option value="240">4 hours</option>
+                </select>
+              </div>
+            </div>
+            <label for="rain-limit">Maximum rain chance</label
+            ><select id="rain-limit">
+              <option value="20">20% — keep it mostly dry</option>
+              <option value="40" selected>40% — some flexibility</option>
+              <option value="60">60% — bring a rain jacket</option></select
+            ><label class="check-label"
+              ><input id="daylight-only" type="checkbox" checked /> Keep the
+              whole activity in daylight</label
+            ><label for="notes"
+              >A note for later <span class="muted">(optional)</span></label
+            ><textarea
+              id="notes"
+              maxlength="300"
+              rows="2"
+              placeholder="For example: bring water and a camera"
+            ></textarea
+            ><button class="button full" id="save-plan" type="submit" disabled>
+              Save this plan
+              <span aria-hidden="true"
+                ><svg
+                  class="arrow-icon"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 13 13 3M3 3h10v10" /></svg
+              ></span>
+            </button>
+            <p id="save-status" class="status" role="status"></p>
+          </form>
+          <p class="small muted">
+            Times follow your selected location. Plans stay with this browser;
+            no account needed.
+          </p>
+        </section>
+        <div class="planner-main">
+          <section class="daylight-strip" aria-label="Daylight information">
+            <div>
+              <span class="eyebrow">SUNRISE</span
+              ><strong id="sunrise">—</strong>
+            </div>
+            <div>
+              <span class="eyebrow">SUNSET</span><strong id="sunset">—</strong>
+            </div>
+            <div>
+              <span class="eyebrow">DAYLIGHT</span
+              ><strong id="day-length">—</strong>
+            </div>
+            <p id="daylight-status" class="status" role="status"></p>
+          </section>
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">02 / FIND A WINDOW</p>
+                <h2>Suggested start times</h2>
+              </div>
+            </div>
+            <p class="small muted" id="window-explanation">
+              Suggestions use your rain limit, wind below 20 mph, temperatures
+              from 40–90°F, and your daylight preference. These are planning
+              preferences, not safety advice.
+            </p>
+            <p id="windows-status" class="status" role="status"></p>
+            <div id="suggested-windows" class="windows"></div>
+            <p id="selected-summary" class="selected-summary"></p>
+          </section>
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Hourly conditions</h2>
+              <span class="unit-note">°F / % rain</span>
+            </div>
+            <div class="chart-container">
+              <canvas
+                id="planner-chart"
+                role="img"
+                aria-label="Selected day temperature and rain probability"
+              ></canvas>
+            </div>
+            <details>
+              <summary>View the hourly numbers</summary>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Temperature</th>
+                      <th>Rain chance</th>
+                      <th>Wind</th>
+                    </tr>
+                  </thead>
+                  <tbody id="planner-hourly-rows"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+      <section class="saved-section" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / SAVED ACTIVITIES</p>
+            <h2 id="saved-heading">Your saved plans.</h2>
+          </div>
+          <button class="text-button" id="refresh-plans" type="button">
+            Refresh ↻
+          </button>
+        </div>
+        <p id="plans-status" class="status" role="status">
+          Loading saved plans…
+        </p>
+        <div id="saved-plans" class="saved-grid"></div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <div>
+        <a class="footer-brand" href="index.html">OutcastShell</a
+        ><span>Made for a little time outside.</span>
+      </div>
+      <p>
+        Data: <a href="https://open-meteo.com/">Open-Meteo</a> ·
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors</a
+        >
+        · <a href="https://sunrise-sunset.org/">Sunrise-Sunset.org</a>
+      </p>
+      <a href="help.html"
+        >Need a hand?
+        <svg
+          class="arrow-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 13 13 3M3 3h10v10" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>
